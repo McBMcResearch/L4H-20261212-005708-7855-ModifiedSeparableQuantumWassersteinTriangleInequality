@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005708-7855-ModifiedSeparableQuantumWassersteinTriangleInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a fixed observable family $H$, write $C_H(A,B)$ for the minimum unmodified squared De Palma–Trevisan cost over separable couplings of the density matrices $A$ and $B$. For unit vectors $x,y$, the unmodified cost of their pure product is\n$$\nc_H(x,y)=\\frac12\\sum_{n=1}^N\n\\left(x^*H_n^2x+y^*H_n^2y-2(x^*H_nx)(y^*H_ny)\\right).\n$$\nIn terms of the common-weight ensembles specified below,\n$$\nC_H(A,B)=\\min_{(p_k,x_k,y_k)}\\sum_{k=1}^K p_k c_H(x_k,y_k).\n$$\nDefine the modified separable distance by\n$$\nD_H(A,B)=\\sqrt{C_H(A,B)-\\frac{C_H(A,A)+C_H(B,B)}{2}}.\n$$\nEach of the three costs under the square root is minimized over the couplings of its own pair of marginals. Does every choice of dimension, observable family and three states specified below satisfy the following triangle inequality?\n$$\nD_H(\\rho,\\tau)\\le D_H(\\rho,\\omega)+D_H(\\omega,\\tau)\n$$",
+          "title": "Triangle inequality for the modified separable quantum Wasserstein distance",
+          "value": "The triangle inequality asks whether two short separable transports through the same density matrix bound the direct transport after each pair is corrected by its own self-costs."
+        },
+        "zh": {
+          "statement": "固定可观测量族 $H$，以 $C_H(A,B)$ 表示密度矩阵 $A$ 与 $B$ 的可分耦合上未修正的 De Palma–Trevisan 平方代价的最小值。单位向量 $x,y$ 所对应的纯乘积态具有未修正代价\n$$\nc_H(x,y)=\\frac12\\sum_{n=1}^N\n\\left(x^*H_n^2x+y^*H_n^2y-2(x^*H_nx)(y^*H_ny)\\right).\n$$\n用下述共权重系综可将优化写为\n$$\nC_H(A,B)=\\min_{(p_k,x_k,y_k)}\\sum_{k=1}^K p_k c_H(x_k,y_k).\n$$\n修正可分距离定义为\n$$\nD_H(A,B)=\\sqrt{C_H(A,B)-\\frac{C_H(A,A)+C_H(B,B)}{2}}.\n$$\n根号内的三项代价各自在该项所对应的边缘条件下取最小值。对下述任意维数、可观测量族和三个状态，以下三角不等式是否均成立？\n$$\nD_H(\\rho,\\tau)\\le D_H(\\rho,\\omega)+D_H(\\omega,\\tau)\n$$",
+          "title": "修正可分量子瓦瑟斯坦距离的三角不等式",
+          "value": "这项三角不等式检验经由同一密度矩阵的两段可分运输，能否控制直达距离。每段距离均由对应的最优代价扣除平均自代价后得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Géza Tóth",
+          "József Pitrik"
+        ],
+        "locator": "Page eleven, section three, subsection C, opening of part three on the triangle inequality. Page nine, equation ninety, defines the modified quantity. Pages three and four give the separable optimization and its expansion over paired pure states.",
+        "path": "README.md",
+        "prior_credit": "Tóth and Pitrik posed the triangle question for separable optimization quantities. They established the pure-middle-state case for the decomposition distance and related the two distances for a full normalized family of observables. The fixed Trureturing dossier records a written counterexample for the modified separable distance using its three block states and the cancellation of their common self-cost.",
+        "revision": "a8be18c5b22b53d65e5f656626ecb1ed7bed6b46",
+        "sha256": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0"
+      },
+      "state": "preparing",
+      "target_digest": "6f99dde6e8a89bf2d2f8ed78f48e4b9a94451accb478a07169d51a66362eb3a9"
+    }
+  }
 }
