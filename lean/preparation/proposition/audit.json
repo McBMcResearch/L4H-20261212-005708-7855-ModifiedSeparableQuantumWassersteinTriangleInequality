@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension one the only density matrix is the identity. When the family is empty, the observable assumption is vacuous and the costs vanish.",
+      "clause": "states-observables",
+      "conclusion": "All distances and self-costs use the same state space and the same Hermitian observable family.",
+      "definitions": "Density means Hermiticity, complex trace equal to one, and nonnegativity of the real quadratic form on every complex vector.",
+      "dependencies": "The finite matrix trace, Hermitian predicate and the real part of the ordinary complex inner product implement the density conditions.",
+      "hypotheses": "The dimension is positive and each observable is Hermitian. The three final density hypotheses apply individually to the members of the triple.",
+      "nonvacuity": "A projector onto a coordinate unit vector is a density matrix in every positive dimension. Any finite family of zero matrices is Hermitian.",
+      "quantifiers": "The dimension and observable count range over natural numbers. The family is arbitrary at its size, and all triples of density matrices are in the common space.",
+      "scope_and_credit": "Tóth and Pitrik formulate the optimization on a common finite dimensional space with a fixed observable family. Mixed states are included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero. When the two vectors coincide, the cost equals the sum of that vector’s variances.",
+      "clause": "unmodified-pure-cost",
+      "conclusion": "The expanded pure product cost includes the variance contribution of each pure state and the squared difference of their expectations.",
+      "definitions": "Half of the sum of the two second moments minus twice the product of the two first moments is the unmodified cost.",
+      "dependencies": "Expanding the tensor operator square in equation thirteen yields this expression. Equations twenty-one and twenty-four identify the pure state cost.",
+      "hypotheses": "Each observable and its square are Hermitian and hence have real expectations. The ensemble conditions make both vectors unit vectors.",
+      "nonvacuity": "A coordinate unit vector exists in each positive dimension and supplies a pure product on which the formula is defined.",
+      "quantifiers": "The pure product cost is evaluated at each pair of vectors in an ensemble and sums over all observables of the fixed family.",
+      "scope_and_credit": "These equations of Tóth and Pitrik give the unmodified input to the separable optimization before the self-cost correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mass one rules out a zero length ensemble. Zero weights are allowed, and their terms can be deleted without changing either marginal or the objective.",
+      "clause": "ensemble-constraints",
+      "conclusion": "The permitted ensembles describe separable pure product couplings with the prescribed marginal matrices and the same weights on both sides.",
+      "definitions": "Each marginal identity is imposed entry by entry using weighted rank one projectors. The column coordinate is conjugated on each side.",
+      "dependencies": "Equations eighteen and nineteen give the pure product decomposition and the two shared-weight projector sums.",
+      "hypotheses": "Weights are nonnegative and sum to one. Each vector in each family has complex inner product with itself equal to one.",
+      "nonvacuity": "Taking all pairs of spectral vectors with the products of their respective weights gives a finite feasible ensemble for any density marginals.",
+      "quantifiers": "The feasible set allows every finite length and all real weight functions and paired vector families of that length.",
+      "scope_and_credit": "Tóth and Pitrik allow arbitrary separable ensembles. Each cross-pair and each self-pair can use its own ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slice remains compact for singular matrices and repeated marginals. With an empty family the only feasible cost value is zero.",
+      "clause": "optimized-separable-cost",
+      "conclusion": "The real infimum equals the paper’s minimum, as the continuous linear cost attains its minimum on the nonempty compact slice of separable couplings.",
+      "definitions": "The objective is the sum of the shared real weights times the unmodified pure product costs. The real infimum is taken over these sums.",
+      "dependencies": "In finite dimension the convex hull of the compact set of pure product projectors is compact and consists of finite convex combinations.",
+      "hypotheses": "The inputs have density marginals in the same finite dimensional space. Every ensemble meets the two marginal constraints and the weight and unit conditions.",
+      "nonvacuity": "The product of the two density matrices is a separable coupling. Their spectral ensembles give a finite product-weight representation.",
+      "quantifiers": "The real cost set for a given marginal pair contains the value of every admissible finite ensemble of that pair.",
+      "scope_and_credit": "Equations thirteen and twenty-three optimize the full unmodified squared cost, including both variances. This cost is the input to the correction in equation ninety.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For coinciding states all three evaluations give the same value and the modified distance is zero. The empty-family cost is zero as well.",
+      "clause": "self-cost-modification",
+      "conclusion": "The Lean expression is the nonnegative root of the modified squared separable quantity defined in equation ninety.",
+      "definitions": "The square root contains the cross-cost minus half the sum of both self-costs, each evaluated with its indicated marginals.",
+      "dependencies": "The correction is equation ninety and the lower bound by the mean self-cost is equation thirty-one.",
+      "hypotheses": "Both states are density matrices for the common family. Equation thirty-one guarantees a nonnegative radicand by comparing the cross-cost with the mean self-cost.",
+      "nonvacuity": "Each of the three minimizations has an admissible coupling given by the product of the appropriate density marginals.",
+      "quantifiers": "For every pair the definition uses independent optimizations for the cross-cost and the self-cost at each of the two endpoints.",
+      "scope_and_credit": "Tóth and Pitrik define this correction after optimization. Their equation ninety-two gives a pairwise bound comparing it to the decomposition distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes pure and mixed intermediate states, repeated states, dimension one and the trivial empty family.",
+      "clause": "universal-triangle",
+      "conclusion": "The direct distance is at most the sum of the two distances through the common middle state. The assertion quantified by the Lean target is affirmative.",
+      "definitions": "Each side uses the modified separable distance with its own cross-cost and two endpoint self-costs.",
+      "dependencies": "The direction is the triangle direction displayed in equation one hundred fourteen, and the distance used here is equation ninety. Theorem nine transfers the pure-middle case from theorem ten under its full-family hypothesis.",
+      "hypotheses": "All three matrices satisfy the density predicate, share the observable family, and can have any rank permitted by their dimension.",
+      "nonvacuity": "Admissible triples exist in every positive dimension. The cited three block states meet these domain assumptions with a mixed middle state.",
+      "quantifiers": "For every positive dimension and finite Hermitian family the final quantifier applies to all first, intermediate and last density matrices.",
+      "scope_and_credit": "Tóth and Pitrik pose the plural triangle question on page eleven. The fixed Trureturing dossier gives a later written disproof of the modified separable subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d836f4e2844e0d546ad348ee1f60a05d625fe967a90f29ef39c4898fd1067654",
+  "repository": "lean4human/L4H-20261212-005708-7855-ModifiedSeparableQuantumWassersteinTriangleInequality",
+  "reviewer_operation": "site-review-SUqCGjBLCkNuIkyNjVTHwLsiMxPm6e3GCO9XnUQ4uyw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of the triangle subsection in version six asks for the property of the separable optimization quantities defined above. Equation ninety explicitly defines the modified separable quantity. Appendix A gives a strict example separating it from the decomposition quantity of equation eighty-three. The six clauses account for the observable and state domain, full pure product cost, feasible weights and marginals, attained minimum, independent self-cost corrections and direction for an arbitrary triple. Theorem ten establishes the pure-middle decomposition case and theorem nine transfers this case for a full normalized family. The fixed Trureturing dossier separately gives a written counterexample for the arbitrary-family modified separable question.",
+  "source_digest": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0",
+  "target_id": "proposition"
+}
