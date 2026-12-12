@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be any finite dimension and $H=(H_1,\\ldots,H_N)$ any finite family of Hermitian matrices on $\\mathbb C^d$. Let $\\rho,\\omega,\\tau$ be arbitrary positive semidefinite matrices of trace one on this same space. Use the same family $H$ for every cost in the inequality.",
+      "id": "states-observables",
+      "lean_fragment": "  ∀ (d N : ℕ), 0 < d →\n    let State := Matrix (Fin d) (Fin d) ℂ\n    let Vector := Fin d → ℂ\n    let inner := fun (x y : Vector) =>\n      Finset.univ.sum (fun i : Fin d => star (x i) * y i)\n    let expectation := fun (A : State) (x : Vector) =>\n      Complex.re (inner x (fun i =>\n        Finset.univ.sum (fun j : Fin d => A i j * x j)))\n    let density := fun (A : State) =>\n      Matrix.IsHermitian A ∧ Matrix.trace A = 1 ∧ ∀ x : Vector, 0 ≤ expectation A x\n    ∀ (H : Fin N → State), (∀ n, Matrix.IsHermitian (H n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed observable family $H$, write $C_H(A,B)$ for the minimum unmodified squared De Palma–Trevisan cost over separable couplings of the density matrices $A$ and $B$. For unit vectors $x,y$, the unmodified cost of their pure product is\n$$\nc_H(x,y)=\\frac12\\sum_{n=1}^N\n\\left(x^*H_n^2x+y^*H_n^2y-2(x^*H_nx)(y^*H_ny)\\right).\n$$",
+      "id": "unmodified-pure-cost",
+      "lean_fragment": "      let pairCost := fun (x y : Vector) =>\n        (1 / 2 : ℝ) * Finset.univ.sum (fun n : Fin N =>\n          expectation (H n * H n) x + expectation (H n * H n) y -\n            2 * expectation (H n) x * expectation (H n) y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of marginals $A,B$, the minimum ranges over every finite ensemble length $K\\ge 1$, real weights $p_k\\ge 0$ with $\\sum_{k=1}^K p_k=1$, and unit vectors $x_k,y_k\\in\\mathbb C^d$ satisfying\n$$\n\\sum_{k=1}^K p_k x_kx_k^*=A,\\qquad\n\\sum_{k=1}^K p_k y_ky_k^*=B.\n$$\nHere $*$ denotes conjugate transpose.",
+      "id": "ensemble-constraints",
+      "lean_fragment": "        sInf { c : ℝ |\n          ∃ (K : ℕ) (p : Fin K → ℝ) (ψ φ : Fin K → Vector),\n            (∀ k, 0 ≤ p k) ∧\n            Finset.univ.sum p = 1 ∧\n            (∀ k, inner (ψ k) (ψ k) = 1) ∧\n            (∀ k, inner (φ k) (φ k) = 1) ∧\n            (∀ i j : Fin d, A i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * ψ k i * star (ψ k j))) ∧\n            (∀ i j : Fin d, B i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * φ k i * star (φ k j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In terms of the common-weight ensembles specified below,\n$$\nC_H(A,B)=\\min_{(p_k,x_k,y_k)}\\sum_{k=1}^K p_k c_H(x_k,y_k).\n$$",
+      "id": "optimized-separable-cost",
+      "lean_fragment": "      let separableSquared := fun (A B : State) =>\n        sInf { c : ℝ |\n          ∃ (K : ℕ) (p : Fin K → ℝ) (ψ φ : Fin K → Vector),\n            (∀ k, 0 ≤ p k) ∧\n            Finset.univ.sum p = 1 ∧\n            (∀ k, inner (ψ k) (ψ k) = 1) ∧\n            (∀ k, inner (φ k) (φ k) = 1) ∧\n            (∀ i j : Fin d, A i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * ψ k i * star (ψ k j))) ∧\n            (∀ i j : Fin d, B i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * φ k i * star (φ k j))) ∧\n            c = Finset.univ.sum (fun k : Fin K => p k * pairCost (ψ k) (φ k)) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the modified separable distance by\n$$\nD_H(A,B)=\\sqrt{C_H(A,B)-\\frac{C_H(A,A)+C_H(B,B)}{2}}.\n$$\nEach of the three costs under the square root is minimized over the couplings of its own pair of marginals. Does every choice of dimension, observable family and three states specified below satisfy the following triangle inequality?",
+      "id": "self-cost-modification",
+      "lean_fragment": "      let modifiedSeparable := fun (A B : State) =>\n        Real.sqrt (separableSquared A B -\n          (separableSquared A A + separableSquared B B) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of the three costs under the square root is minimized over the couplings of its own pair of marginals. Does every choice of dimension, observable family and three states specified below satisfy the following triangle inequality?\n$$\nD_H(\\rho,\\tau)\\le D_H(\\rho,\\omega)+D_H(\\omega,\\tau)\n$$",
+      "id": "universal-triangle",
+      "lean_fragment": "      ∀ (ρ ω τ : State), density ρ → density ω → density τ →\n        modifiedSeparable ρ τ ≤ modifiedSeparable ρ ω + modifiedSeparable ω τ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8be18c5b22b53d65e5f656626ecb1ed7bed6b46",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks this for the modified separable distance, every finite Hermitian observable family and every triple of density matrices. Each distance uses three independently optimized costs over ensembles with shared weights.",
+      "credit": "Géza Tóth and József Pitrik posed the triangle question for separable optimization quantities. They proved the decomposition distance case with a pure intermediate state, and their equality for a full normalized observable family transfers that case to the modified separable distance. The fixed Trureturing dossier gives a written counterexample for the modified separable distance using three mixed block states and cancellation of the common self-cost.",
+      "motivation": "A triangle inequality would bound the direct transport distance by the sum of two distances through the same intermediate density matrix after correcting each distance by its own self-costs.",
+      "statement": "For a fixed observable family $H$, write $C_H(A,B)$ for the minimum unmodified squared De Palma–Trevisan cost over separable couplings of the density matrices $A$ and $B$. For unit vectors $x,y$, the unmodified cost of their pure product is\n$$\nc_H(x,y)=\\frac12\\sum_{n=1}^N\n\\left(x^*H_n^2x+y^*H_n^2y-2(x^*H_nx)(y^*H_ny)\\right).\n$$\nIn terms of the common-weight ensembles specified below,\n$$\nC_H(A,B)=\\min_{(p_k,x_k,y_k)}\\sum_{k=1}^K p_k c_H(x_k,y_k).\n$$\nDefine the modified separable distance by\n$$\nD_H(A,B)=\\sqrt{C_H(A,B)-\\frac{C_H(A,A)+C_H(B,B)}{2}}.\n$$\nEach of the three costs under the square root is minimized over the couplings of its own pair of marginals. Does every choice of dimension, observable family and three states specified below satisfy the following triangle inequality?\n$$\nD_H(\\rho,\\tau)\\le D_H(\\rho,\\omega)+D_H(\\omega,\\tau)\n$$",
+      "title": "Triangle inequality for the modified separable quantum Wasserstein distance"
+    },
+    "zh": {
+      "contribution": "冻结命题考察任意有限厄米可观测量族和任意三态下的修正可分距离。每段的交叉代价及两个自代价，均在各自边缘条件下对共权重纯态系综求最优值。",
+      "credit": "盖佐·托特和约瑟夫·皮特里克提出可分优化量的三角性问题。他们证明纯中间态下分解距离的三角不等式，并在完备归一化可观测量族下通过两距离相等得到修正可分距离的相应特例。固定版本的 Trureturing 题档给出修正可分距离的纸笔反例。三个块上的混态具有相同自代价，该自代价在修正时抵消。",
+      "motivation": "三角不等式检验经由同一中间密度矩阵的两段距离之和，能否控制直达距离。每段距离都扣除各自两端的平均自代价再取平方根。",
+      "statement": "固定可观测量族 $H$，以 $C_H(A,B)$ 表示密度矩阵 $A$ 与 $B$ 的可分耦合上未修正的 De Palma–Trevisan 平方代价的最小值。单位向量 $x,y$ 所对应的纯乘积态具有未修正代价\n$$\nc_H(x,y)=\\frac12\\sum_{n=1}^N\n\\left(x^*H_n^2x+y^*H_n^2y-2(x^*H_nx)(y^*H_ny)\\right).\n$$\n用下述共权重系综可将优化写为\n$$\nC_H(A,B)=\\min_{(p_k,x_k,y_k)}\\sum_{k=1}^K p_k c_H(x_k,y_k).\n$$\n修正可分距离定义为\n$$\nD_H(A,B)=\\sqrt{C_H(A,B)-\\frac{C_H(A,A)+C_H(B,B)}{2}}.\n$$\n根号内的三项代价各自在该项所对应的边缘条件下取最小值。对下述任意维数、可观测量族和三个状态，以下三角不等式是否均成立？\n$$\nD_H(\\rho,\\tau)\\le D_H(\\rho,\\omega)+D_H(\\omega,\\tau)\n$$",
+      "title": "修正可分量子瓦瑟斯坦距离的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005708-7855-ModifiedSeparableQuantumWassersteinTriangleInequality",
+  "review_scope": {
+    "boundary_cases": "The empty family gives zero costs and is a trivial extension. An empty ensemble cannot have mass one. Dimension one and repeated endpoints are included. The source bounds the cross-cost below by the mean self-cost.",
+    "correspondence": {
+      "conclusion": "The distance from the first state to the third is at most the sum of the successive distances through the second state for all the stated data.",
+      "correspondence": "The Lean cost expands the observable tensor square using real expectations. The real infimum equals the attained minimum on the compact separable slice. The three infima in each modified distance have their own marginal constraints.",
+      "definitions": "The separable squared cost minimizes the weighted pure product cost under prescribed marginal constraints. The modified distance subtracts the mean of two independently minimized self-costs from the minimized cross-cost and takes the nonnegative square root.",
+      "hypotheses": "The space has positive finite complex dimension. A common finite family of Hermitian observables is used for three arbitrary density matrices. Each feasible pair of ensembles uses unit vectors and shared nonnegative real weights of total one.",
+      "reviewer": "site-review-SUqCGjBLCkNuIkyNjVTHwLsiMxPm6e3GCO9XnUQ4uyw",
+      "scope": "This independently answerable subquestion uses the modified separable quantity of equation ninety. The target includes mixed middle states and arbitrary finite Hermitian families. The paper proves the pure-middle case for a full normalized family.",
+      "source_statement": "Page eleven of version six asks for the triangle property of the separable optimization quantities defined above. The modified separable quantity is explicitly defined on page nine."
+    },
+    "dependencies": "The crosswalk uses the pure product expansion, compactness of the finite dimensional separable state set and the source self-cost bound. The target imports Mathlib for matrices, finite sums, real infima and square roots.",
+    "domains": "The states are finite complex square matrices with positive dimension, Hermiticity, positive semidefiniteness and trace one. Ensemble weights and squared costs are real. Observables are indexed by a common finite set.",
+    "nonvacuity": "Density matrices exist at every positive dimension. Spectral ensembles of two states can be paired with product weights to give a finite coupling for every pair of marginals.",
+    "preparer": "site-publication-a8be18c5b22b53d65e5f656626ecb1ed7bed6b46",
+    "reviewer": "site-review-SUqCGjBLCkNuIkyNjVTHwLsiMxPm6e3GCO9XnUQ4uyw",
+    "source_sha256": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0",
+    "target_digest": "6f99dde6e8a89bf2d2f8ed78f48e4b9a94451accb478a07169d51a66362eb3a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Géza Tóth",
+      "József Pitrik"
+    ],
+    "locator": "Page eleven, section three, subsection C, opening of part three on the triangle inequality. Page nine, equation ninety, defines the modified quantity. Pages three and four give the separable optimization and its expansion over paired pure states.",
+    "path": "README.md",
+    "prior_credit": "Tóth and Pitrik posed the triangle question for separable optimization quantities. They established the pure-middle-state case for the decomposition distance and related the two distances for a full normalized family of observables. The fixed Trureturing dossier records a written counterexample for the modified separable distance using its three block states and the cancellation of their common self-cost.",
+    "revision": "a8be18c5b22b53d65e5f656626ecb1ed7bed6b46",
+    "sha256": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0"
+  },
+  "source_digest": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0",
+  "sources": {
+    "README.md": {
+      "sha256": "80ba3d3bc5bb82df99207868ca9fb24429edbf0898a91834cbcd2b35139c81a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ), 0 < d →\n    let State := Matrix (Fin d) (Fin d) ℂ\n    let Vector := Fin d → ℂ\n    let inner := fun (x y : Vector) =>\n      Finset.univ.sum (fun i : Fin d => star (x i) * y i)\n    let expectation := fun (A : State) (x : Vector) =>\n      Complex.re (inner x (fun i =>\n        Finset.univ.sum (fun j : Fin d => A i j * x j)))\n    let density := fun (A : State) =>\n      Matrix.IsHermitian A ∧ Matrix.trace A = 1 ∧ ∀ x : Vector, 0 ≤ expectation A x\n    ∀ (H : Fin N → State), (∀ n, Matrix.IsHermitian (H n)) →\n      let pairCost := fun (x y : Vector) =>\n        (1 / 2 : ℝ) * Finset.univ.sum (fun n : Fin N =>\n          expectation (H n * H n) x + expectation (H n * H n) y -\n            2 * expectation (H n) x * expectation (H n) y)\n      let separableSquared := fun (A B : State) =>\n        sInf { c : ℝ |\n          ∃ (K : ℕ) (p : Fin K → ℝ) (ψ φ : Fin K → Vector),\n            (∀ k, 0 ≤ p k) ∧\n            Finset.univ.sum p = 1 ∧\n            (∀ k, inner (ψ k) (ψ k) = 1) ∧\n            (∀ k, inner (φ k) (φ k) = 1) ∧\n            (∀ i j : Fin d, A i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * ψ k i * star (ψ k j))) ∧\n            (∀ i j : Fin d, B i j = Finset.univ.sum (fun k : Fin K =>\n              Complex.ofReal (p k) * φ k i * star (φ k j))) ∧\n            c = Finset.univ.sum (fun k : Fin K => p k * pairCost (ψ k) (φ k)) }\n      let modifiedSeparable := fun (A B : State) =>\n        Real.sqrt (separableSquared A B -\n          (separableSquared A A + separableSquared B B) / 2)\n      ∀ (ρ ω τ : State), density ρ → density ω → density τ →\n        modifiedSeparable ρ τ ≤ modifiedSeparable ρ ω + modifiedSeparable ω τ\n",
+    "state": "preparing",
+    "target_digest": "6f99dde6e8a89bf2d2f8ed78f48e4b9a94451accb478a07169d51a66362eb3a9"
+  },
+  "target_id": "proposition"
+}
